@@ -1,0 +1,13 @@
+PortBuild56/Saved/
+PortBuild56/Intermediate/
+PortBuild56/DerivedDataCache/
+PortBuild56/Build/
+PortBuild56/Binaries/Win64/*
+!PortBuild56/Binaries/Win64/UnrealEditor-PortBuild.dll
+!PortBuild56/Binaries/Win64/UnrealEditor.modules
+!PortBuild56/Binaries/Win64/PortBuildEditor.target
+PortBuild56/.vs/
+*.pdb
+*.sln
+*.log
+__pycache__/
