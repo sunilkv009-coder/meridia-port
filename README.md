@@ -51,9 +51,13 @@ free disk. It was tested on one PC, with an RTX 3090. It lowers its own quality 
 | 1 to 6, or the bottom buttons | Change phase |
 | Left / Right | Step through the phases |
 | Left-hand buttons | Zoom to an area |
+| Point at a building, crane or ship | Highlights it and shows its name |
+| Click it | Zooms in on it (click an area button to go back) |
+| Middle-drag (hold the wheel) | Move around the port |
 | Right-drag, mouse wheel | Orbit and zoom |
 | T | Tour: visits every area of every phase by itself |
 | Q | Quality: best, high, medium, low |
+| U | Upscaling: off, balanced, fast. Draws fewer pixels and rebuilds the picture, for more speed on slower PCs |
 | H | Hide or show the menu |
 | Alt+Enter | Window / full screen |
 | Esc | Quit |
@@ -67,6 +71,7 @@ Installing Unreal Engine itself usually does need admin rights, so on a locked P
 - **Phases** are variants in `Content/Port/LVS_Port`.
 - **Camera and sun for each view** are in the `PortSetup` actor, in the Views list.
 - **Movement**: select a crane or vehicle and look for the Port section.
+- **Vehicle routes** are in `source/ue56/traffic.json`; `k_traffic.py` puts them in the level.
 - **Containers and people** are `PortStack` actors: one mesh drawn many times.
 
 ## What is in here

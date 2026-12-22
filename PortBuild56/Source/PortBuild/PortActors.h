@@ -29,10 +29,18 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Port") float Offset = 0.f;
 	/** Slide distance in cm, or slew angle in degrees in Z. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Port") FVector Amplitude = FVector::ZeroVector;
+	/** Places where this vehicle gives way to a train, in world cm. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Port") TArray<FBox> Crossings;
+	/** Rail vehicles have right of way at crossings. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Port") bool bTrain = false;
+	double Travelled = 0, Speed = 0; float Front = 0, Rear = 0;
 	/** World points of the route. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Port") TArray<FVector> Points;
 private:
-	TArray<double> Cumulative;
+	void Drive(double Dt); void Place(); FVector At(double Distance) const; double LimitAt(double Distance) const; FBox BoxAt(double Seconds) const;
+	TArray<double> Cumulative, Limits, Entries;
+	TArray<TWeakObjectPtr<APortMover>> Others, Trains;
+	bool bClosed = false; double Cruise = 0;
 	FVector BaseLocation;
 	FRotator BaseRotation;
 };
@@ -70,7 +78,14 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Port") TArray<FPortView> Views;
 };
 
-/** Orbit camera, phase switching and the on-screen buttons. */
+/** Something the visitor can point at and click. */
+struct FPortPlace
+{
+	TWeakObjectPtr<AStaticMeshActor> Actor;
+	FString Name;
+};
+
+/** Orbit camera, phase switching, clickable buildings and the on-screen buttons. */
 UCLASS()
 class PORTBUILD_API APortRig : public APawn
 {
@@ -93,19 +108,30 @@ private:
 	void Key4() { SetPhase(3); } void Key5() { SetPhase(4); } void Key6() { SetPhase(5); }
 	void NextPhase() { SetPhase(Phase + 1); } void PrevPhase() { SetPhase(Phase - 1); }
 	void ZoomIn(); void ZoomOut(); void ToggleUI();
-	void BuildUI(); void ToggleTour(); void Quit(); void CycleQuality(); static int32 Preparing(); void SetQuality(int32 Level); void AutoQuality(float DeltaSeconds); void RunKeys(float DeltaSeconds);
+	void BuildUI(); void ToggleTour(); void Quit(); void CycleQuality(); static int32 Preparing(); void SetQuality(int32 Level); void CycleUpscale(); void SetUpscale(int32 Level); void RunTraffic(float DeltaSeconds); void AutoQuality(float DeltaSeconds); void RunKeys(float DeltaSeconds);
 	void RunShots(float DeltaSeconds);
+	void FindPlaces(); void RefreshPlaces(); void UpdateHover(); void Highlight(int32 Place); void ClickPlace(); void FocusPlace(int32 Place);
+	bool CursorPixel(FVector2D& Pixel, FVector2D& Local) const; void MoveCamera(float DeltaSeconds);
 
 	UPROPERTY() TObjectPtr<APortSetup> Setup;
 	UPROPERTY() TObjectPtr<ALevelVariantSetsActor> Variants;
 	UPROPERTY() TObjectPtr<class ADirectionalLight> SunLight;
+	UPROPERTY() TObjectPtr<class UMaterialInterface> Outline;
+	TArray<FPortPlace> Places; int32 Hover = INDEX_NONE, Focus = INDEX_NONE; bool bFollow = false;
+	FVector2D LabelAt = FVector2D::ZeroVector; TArray<float> PhaseGlow, AreaGlow;
+	TSharedPtr<struct FSlateBrush> Round, RoundBig;
+	// camera easing: short while a hand is on the mouse, long for flights between views
+	FVector MoveSpeed = FVector::ZeroVector; double YawSpeed = 0, PitchSpeed = 0, ZoomSpeed = 0; float MoveEase = .55f, TurnEase = .55f, ZoomEase = .55f;
 	TSharedPtr<class SWidget> UI;
 	TArray<TSharedPtr<class SButton>> PhaseButtons, AreaButtons;
 	// quality 0 low to 3 high; lowered by itself on slow machines, Q sets it by hand
-	int32 Quality = 3; bool bAuto = true; float AutoTime = -10.f; int32 AutoFrames = 0; double AutoLast = 0;
+	int32 Quality = 3; int32 Upscale = 0; bool bAuto = true; float AutoTime = -10.f; int32 AutoFrames = 0; double AutoLast = 0;
 	bool bTour = false; float TourTime = 0.f;
 	// -PortKeys: press every button and key through Slate, write the outcome, then quit
-	bool bKeys = false; int32 KeyStep = -1; float KeyTime = 0.f; FString KeyLog; int32 KeyFails = 0; FPortView Before;
+	bool bKeys = false; int32 KeyStep = -1; float KeyTime = 0.f; FString KeyLog; int32 KeyFails = 0; double WantPan = 0;
+	bool bTraffic = false; TMap<FString, int32> Clashes; double TrafficTime = 0, WorstTurn = 0; int32 TrafficShot = 0; TMap<TWeakObjectPtr<APortMover>, double> LastYaw;
+	FVector2D TestAt = FVector2D::ZeroVector; float TestDistance = 0.f;
+	bool bPanning = false; TSharedPtr<class FPortDrag> Drag; FPortView Before;
 	FPortView Goal, Now;
 	// -PortShots: photograph every view, then quit
 	bool bShots = false; int32 Shot = -1; float ShotTime = 0.f; FString ShotDir, Report; double FrameSum = 0; int32 FrameCount = 0;
