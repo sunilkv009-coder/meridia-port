@@ -7,11 +7,12 @@ Real time, made with Unreal Engine 5.6.1.
 
 ## Run it on a work PC, no admin rights needed
 
-1. [Download the app](https://github.com/sunilkv009-coder/meridia-port/archive/refs/heads/windows-app.zip) (about 430 MB, no GitHub login needed).
-2. Right-click the zip, choose **Properties**, tick **Unblock** if it is there, then **OK**. Do this before extracting.
-3. Extract it. Inside are six ordinary zips. Extract **all six into the same folder**, somewhere you can write, such as
-   `Documents\Port`. Say yes if Windows asks to merge folders.
-4. Open `Documents\Port\MeridiaPort` and run `PortBuild.exe`.
+1. [Download the app](https://github.com/sunilkv009-coder/meridia-port/archive/refs/heads/windows-app.zip) (about 400 MB, no GitHub login needed).
+2. Right-click the zip, choose **Properties**, tick **Unblock** if it is there, then **OK**.
+3. Right-click it again, choose **Extract All**, and pick a short path such as `Documents`.
+4. Open the extracted folder and run **PortBuild.exe**.
+
+Keep all the files together, and do not run it from inside the zip.
 
 Nothing is installed. The Microsoft runtime files it needs are in the folder, it asks for no elevation, it opens no
 network ports, and it saves its settings only in `%LOCALAPPDATA%\PortBuild`.
@@ -23,12 +24,13 @@ The first run prepares graphics for that PC. A message at the top counts down an
 
 | What you see | What it means |
 |---|---|
+| "Failed to open descriptor ... PortBuild.uproject" | Some files are missing, or it was run from inside the zip. Extract the whole zip again and run `PortBuild.exe` from the extracted folder. |
 | "Windows protected your PC" | The app is not code-signed. If **More info > Run anyway** is offered, use it. |
 | "Blocked by your administrator" / no option to run | Company policy (AppLocker, WDAC, Smart App Control) allows only approved programs. No app can bypass that: ask IT to approve `PortBuild.exe` and `PortBuild-Win64-Shipping.exe`. |
 | A message about DirectX 12 or Shader Model 6 | The graphics card or its driver is too old. |
 | Black screen or crash in a remote desktop or virtual machine | Those often have no real graphics card. Run it on a physical PC. |
 
-**Needs:** 64-bit Windows 10 (1909 or later) or 11, a DirectX 12 graphics card with Shader Model 6.6, about 1.5 GB of
+**Needs:** 64-bit Windows 10 (1909 or later) or 11, a DirectX 12 graphics card with Shader Model 6.6, about 1 GB of
 free disk. It was tested on one PC, with an RTX 3090. It lowers its own quality when it runs slowly, and **Q** sets quality by hand.
 
 ## Controls
