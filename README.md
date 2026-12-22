@@ -7,14 +7,15 @@ Real time, made with Unreal Engine 5.6.1.
 
 ## Run it on a work PC, no admin rights needed
 
-1. Download `MeridiaPort-Windows.zip` from this repository's **Releases** page.
-2. Right-click the zip, choose **Properties**, tick **Unblock** if it is there, then **OK**.
-3. Extract it anywhere you can write, such as Documents. Keep the folder path short.
-4. Open the folder and run `PortBuild.exe`.
+1. [Download the app](https://github.com/sunilkv009-coder/meridia-port/archive/refs/heads/windows-app.zip) (about 430 MB, no GitHub login needed).
+2. Right-click the zip, choose **Properties**, tick **Unblock** if it is there, then **OK**. Do this before extracting.
+3. Extract it. Inside are six ordinary zips. Extract **all six into the same folder**, somewhere you can write, such as
+   `Documents\Port`. Say yes if Windows asks to merge folders.
+4. Open `Documents\Port\MeridiaPort` and run `PortBuild.exe`.
 
 Nothing is installed. The Microsoft runtime files it needs are in the folder, it asks for no elevation, it opens no
 network ports, and it saves its settings only in `%LOCALAPPDATA%\PortBuild`.
-To remove it, delete both folders.
+To remove it, delete that folder and the one you extracted.
 
 The first run prepares graphics for that PC. A message at the top counts down and it may stutter until it finishes.
 
@@ -56,6 +57,8 @@ Installing Unreal Engine itself usually does need admin rights, so on a locked P
 - **Containers and people** are `PortStack` actors: one mesh drawn many times.
 
 ## What is in here
+
+The ready-made app is on the `windows-app` branch. This branch holds:
 
 | Folder | Contents |
 |---|---|

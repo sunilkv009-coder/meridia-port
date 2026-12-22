@@ -1,5 +1,5 @@
 # Runs the packaged app with a basic-user (non-admin) token from a plain user folder and records what it touches
-$src='E:\port_demo\MeridiaPort\Windows'; $t="$env:LOCALAPPDATA\Temp\meridia_noadmin"; $o='E:\port_demo\art\noadmin'
+$src="$env:LOCALAPPDATA\Temp\meridia_parts\MeridiaPort"; $t="$env:LOCALAPPDATA\Temp\meridia_noadmin"; $o='E:\port_demo\art\noadmin'
 Remove-Item $t,$o -Recurse -Force -ErrorAction SilentlyContinue; New-Item -ItemType Directory $o | Out-Null; Copy-Item $src $t -Recurse
 $exe="$t\PortBuild.exe"
 foreach($e in $exe,"$t\PortBuild\Binaries\Win64\PortBuild-Win64-Shipping.exe"){ $b=[Text.Encoding]::ASCII.GetString([IO.File]::ReadAllBytes($e)); $m=[regex]::Match($b,'requestedExecutionLevel[^>]*'); "manifest $(Split-Path $e -Leaf): $($m.Value)" | Add-Content "$o\result.txt" }
