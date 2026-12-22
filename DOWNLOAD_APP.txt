@@ -1,0 +1,5 @@
+Meridia Port, Windows app (387 MB). Open this link in a browser:
+
+https://github.com/sunilkv009-coder/meridia-port/archive/refs/heads/windows-app.zip
+
+Extract the zip, open the folder and double-click PortBuild.

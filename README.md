@@ -1,5 +1,16 @@
 # Meridia Port
 
+## ⬇ [DOWNLOAD THE APP (Windows, 387 MB)](https://github.com/sunilkv009-coder/meridia-port/archive/refs/heads/windows-app.zip)
+
+The same link as text:
+
+```
+https://github.com/sunilkv009-coder/meridia-port/archive/refs/heads/windows-app.zip
+```
+
+Extract the zip, open the folder `meridia-port-windows-app` and double-click **PortBuild** (Windows may hide the `.exe` ending).
+Do not use the green **Code** button on this page for the app: that downloads the Unreal project, which has no `PortBuild.exe`.
+
 Building a container port, from seabed survey to working terminal, in six phases you can switch between.
 Real time, made with Unreal Engine 5.6.1.
 
