@@ -1,0 +1,110 @@
+{
+    "DumpTruck":  {
+                      "size":  8.8,
+                      "yaw":  90
+                  },
+    "Excavator":  {
+                      "size":  9.5,
+                      "yaw":  90,
+                      "split":  0.27
+                  },
+    "ContainerTruck":  {
+                           "size":  16.5,
+                           "yaw":  45
+                       },
+    "WheelLoader":  {
+                        "size":  8.2,
+                        "yaw":  90
+                    },
+    "Bulldozer":  {
+                      "size":  6.8,
+                      "yaw":  180
+                  },
+    "PalmTree":  {
+                     "size":  12,
+                     "by":  "z"
+                 },
+    "BroadleafTree":  {
+                          "size":  11,
+                          "by":  "z"
+                      },
+    "ConcreteMixer":  {
+                          "size":  9.2,
+                          "yaw":  0
+                      },
+    "Tug":  {
+                "size":  30,
+                "yaw":  315,
+                "z":  -3
+            },
+    "Locomotive":  {
+                       "size":  19.5,
+                       "yaw":  0,
+                       "yz":  [
+                                  3.1,
+                                  4.7
+                              ]
+                   },
+    "RoadRoller":  {
+                       "size":  6,
+                       "yaw":  0
+                   },
+    "Bush":  {
+                 "size":  2.6,
+                 "by":  "z"
+             },
+    "SurveyBoat":  {
+                       "size":  15,
+                       "yaw":  0,
+                       "z":  -1.1
+                   },
+    "DredgerShip":  {
+                        "as":  "Dredger",
+                        "size":  95,
+                        "yaw":  90,
+                        "z":  -6
+                    },
+    "ShipBridge":  {
+                       "as":  "SupportShip",
+                       "size":  105,
+                       "yaw":  180,
+                       "z":  -6
+                   },
+    "OperationsTower":  {
+                            "as":  "Operations_Stage3",
+                            "size":  52
+                        },
+    "PortWarehouse":  {
+                          "as":  "Warehouse_Stage3",
+                          "size":  94,
+                          "yz":  [
+                                     44,
+                                     17
+                                 ]
+                      },
+    "HouseA":  {
+                   "size":  13
+               },
+    "HouseB":  {
+                   "size":  12
+               },
+    "Apartment":  {
+                      "size":  24,
+                      "by":  "z"
+                  },
+    "SiteCabin":  {
+                      "as":  "SiteOffices",
+                      "size":  9,
+                      "yaw":  90
+                  },
+    "PileRig":  {
+                    "as":  "PilingRig",
+                    "size":  36,
+                    "by":  "z",
+                    "yaw":  52
+                },
+    "Bollard":  {
+                    "size":  1.15,
+                    "by":  "z"
+                }
+}
